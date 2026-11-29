@@ -298,9 +298,9 @@ def test_traductions_coherentes():
 @pytest.mark.parametrize(
     ("fichier", "termes"),
     [
-        ("strings.json", ("N-PE", "qualified electrician", "compliant")),
-        ("translations/en.json", ("N-PE", "qualified electrician", "compliant")),
-        ("translations/fr.json", ("N-PE", "électricien qualifié", "conforme")),
+        ("strings.json", ("N-PE", "origin", "qualified electrician", "compliant")),
+        ("translations/en.json", ("N-PE", "origin", "qualified electrician", "compliant")),
+        ("translations/fr.json", ("N-PE", "origine", "électricien qualifié", "conforme")),
     ],
 )
 @pytest.mark.parametrize(
@@ -316,6 +316,8 @@ def test_consigne_n_pe_exige_la_conformite(fichier, termes, chemin):
     description = textes[flux]["step"][etape]["description"]
     for terme in termes:
         assert terme in description
+    assert "disconnect neutral" not in description
+    assert "coupent le neutre" not in description
 
 
 def _bornes(hass, low, high):
