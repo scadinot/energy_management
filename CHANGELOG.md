@@ -6,6 +6,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [0.1.8] - 2026-11-29
+
+### Modifié
+
+- Panneau, assistant et options : la mise en garde N-PE suit les mesures du 29/11. Sur batterie, l'onduleur sépare son neutre de sortie de celui du réseau ; la condition d'activation devient l'origine de la liaison N-PE sur batterie établie, puis l'installation déclarée conforme par un électricien qualifié. La reprise de la commande de la liaison n'est plus citée, le contacteur n'étant pas posé.
+
 ## [0.1.7] - 2026-11-22
 
 ### Modifié
