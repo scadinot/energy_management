@@ -9,11 +9,24 @@ Installation de référence : deux onduleurs Growatt SPF 6000 ES Plus en parall�
 
 L'intégration ne connaît **aucun identifiant d'entité en dur** : toutes les sources et toutes les commandes sont choisies dans l'assistant de configuration.
 
-## Avertissement : liaison N-PE sur batterie non validée, Pilotage interdit en l'état
+## Avertissement : installation non déclarée conforme, Pilotage interdit en l'état
 
 Sur batterie, l'onduleur sépare son neutre de sortie du neutre du réseau. Si rien ne relie alors ce neutre de sortie à la terre, la sortie est en neutre flottant et **les différentiels 30 mA ne protègent plus les personnes**. Cela arrive en mode SBU **réseau présent**, exactement la situation que crée cette intégration les jours rouges, mais aussi lors de toute coupure réseau.
 
-Une liaison N-PE par un contacteur dont la bobine serait alimentée par la présence du réseau avait été envisagée. **Ce contacteur n'est pas posé.**
+**Réponse écrite de Growatt pour le SPF 6000 ES Plus :**
+
+- sur batterie, le relais N-PE interne est **fermé** : il relie le neutre à la terre en sortie AC ;
+- en bypass, ce relais est **ouvert** ;
+- sa commande ne dépend ni de la présence du réseau, ni de l'entrée GEN ;
+- en parallèle, les relais N-PE sont commandés par l'onduleur maître ;
+- la fonction ne dépend pas de la version du firmware et ne demande aucun réglage.
+
+Deux conséquences :
+
+- **la borne PE de chaque onduleur doit être raccordée à la terre de la maison.** Le relais relie le neutre à cette borne : si le fil de terre manque ou se débranche, le neutre de sortie redevient flottant sur batterie ;
+- **ne pas ajouter de contacteur N-PE**, un temps envisagé et jamais posé. Il ferait double emploi sur batterie et, fermé en bypass, il relierait le neutre du réseau à la terre.
+
+Cette réponse ne vaut que pour ce modèle. Pour un autre onduleur, se renseigner auprès du fabricant.
 
 **Mesures sur les SPF 6000 ES Plus :**
 
@@ -24,20 +37,19 @@ Une liaison N-PE par un contacteur dont la bobine serait alimentée par la prés
 | 29/11/2026 | oui | UTI (bypass) | — | 230 V | 3 V |
 | 29/11/2026 | oui | SBU, réseau présent, les deux onduleurs sur batterie | 3 V | 228 V | **0 V**, sur une prise et en sortie d'onduleur |
 
-Le 21/11, la borne PE des onduleurs n'était pas raccordée : rien ne pouvait relier le neutre de sortie à la terre, d'où les 110 V. Le 29/11, borne PE raccordée, le neutre de sortie est au potentiel de la terre sur batterie : il n'est pas flottant. L'explication la plus probable est que l'onduleur relie lui-même, sur batterie, son neutre de sortie à sa borne PE. En bypass, les 3 V relevés indiquent que cette liaison est ouverte, comme il se doit. **Ce n'est qu'une déduction tirée de quelques tensions, pas une preuve** : l'origine de la liaison n'est pas établie (onduleur, tableau ou appareil en aval) et le déclenchement des 30 mA sur batterie n'a pas été vérifié.
+Ces mesures concordent avec la réponse de Growatt. Le 21/11, la borne PE des onduleurs n'était pas raccordée : le relais ne pouvait pas relier le neutre de sortie à la terre de la maison, d'où les 110 V. Le 29/11, borne PE raccordée, le neutre de sortie est au potentiel de la terre sur batterie, et les 3 V relevés en bypass sont compatibles avec un relais ouvert. **Restent non vérifiés** : le déclenchement des 30 mA sur batterie, la liaison pendant une vraie coupure réseau, les transitions et la fermeture des relais des deux onduleurs en parallèle.
 
 C'est pourquoi l'interrupteur **Pilotage** est **coupé par défaut**. Ce réglage ne vaut qu'à la première installation, car l'état est ensuite conservé au redémarrage : **si le Pilotage est déjà activé, le couper à la main** et attendre la fin de la remise aux valeurs normales (pastille « Remise en attente » disparue, voir [Verrou Pilotage](#verrou-pilotage)). Le couper ne supprime pas le risque : lors d'une coupure réseau, les onduleurs passent d'eux-mêmes sur batterie.
 
-Le Pilotage doit rester coupé tant que :
+Le Pilotage doit rester coupé tant qu'un **électricien qualifié** n'a pas contrôlé l'installation et **déclaré tous les résultats conformes**. Ni la réponse du fabricant, ni une nouvelle mesure de tension ne suffisent. Le contrôle porte sur :
 
-1. l'**origine de la liaison N-PE sur batterie** n'est pas établie : mesure N-PE aux bornes de sortie de chaque onduleur, sortie déconnectée de la maison. Si la liaison ne vient pas des onduleurs, elle doit être assurée par un dispositif qui suit **l'état réel de transfert des onduleurs, et non la consigne SBU** : fermé sur batterie, réseau présent ou non, et **jamais fermé tant qu'un des onduleurs est en bypass**, sinon il relie le neutre du réseau à la terre ;
-2. un **électricien qualifié** n'a pas contrôlé l'installation et **déclaré tous les résultats conformes**. Une nouvelle mesure ne suffit pas, même si la tension N-PE est faible. Le contrôle porte sur :
-   - le raccordement de la borne PE de chaque onduleur à la terre de l'installation ;
-   - la liaison et la tension N-PE en sortie, onduleurs sur batterie **réseau présent** (SBU) ;
-   - les mêmes points **pendant une coupure réseau** ;
-   - l'ouverture de la liaison **en bypass** ;
-   - les **transitions** entre ces régimes, dans les deux sens, avec les deux onduleurs en parallèle ;
-   - le **déclenchement des différentiels 30 mA sur un défaut à la terre**, sur batterie : leur bouton de test ne le prouve pas, il fonctionne aussi sans liaison N-PE.
+- le raccordement de la borne PE de chaque onduleur à la terre de l'installation ;
+- la présence de **différentiels 30 mA en aval des onduleurs** : placés en amont, ils ne voient pas un défaut sur batterie ;
+- la liaison et la tension N-PE en sortie, onduleurs sur batterie **réseau présent** (SBU) ;
+- les mêmes points **pendant une coupure réseau** ;
+- l'ouverture de la liaison **en bypass** ;
+- les **transitions** entre ces régimes, dans les deux sens, avec les deux onduleurs en parallèle : Growatt ne précise pas si les deux relais se ferment ou seulement celui du maître ;
+- le **déclenchement des différentiels 30 mA sur un défaut à la terre**, sur batterie : leur bouton de test ne le prouve pas, il fonctionne aussi sans liaison N-PE.
 
 Pour les mesures de tension, utiliser le V alternatif haute impédance : la position LoZ peut ramener un neutre flottant près de 0 V et masquer le défaut. Ne pas mesurer en ohms sous tension, et se méfier du mode automatique qui peut y passer seul.
 
@@ -171,7 +183,7 @@ Entrée **Energy Management** dans la barre latérale (icône `mdi:home-battery`
 
 | Bloc | Contenu |
 |---|---|
-| En-tête | Interrupteur Pilotage, avec confirmation au basculement (à l'activation, rappel du neutre coupé et du contrôle N-PE ; une activation depuis la fiche de l'entité, une automatisation ou un assistant vocal ne l'affiche pas) ; indicateur Écart ; pastille « Remise en attente » suivie des commandes encore à remettre, tant que la remise aux valeurs normales n'est pas terminée |
+| En-tête | Interrupteur Pilotage, avec confirmation au basculement (à l'activation, rappel de la liaison N-PE et du contrôle par un électricien ; une activation depuis la fiche de l'entité, une automatisation ou un assistant vocal ne l'affiche pas) ; indicateur Écart ; pastille « Remise en attente » suivie des commandes encore à remettre, tant que la remise aux valeurs normales n'est pas terminée |
 | Aujourd'hui / demain | Couleurs Tempo, période tarifaire (heures creuses ou pleines), vigilance du jour |
 | Batterie | SOC, réserve active, présence du réseau |
 | Décision | Mode voulu et raison |
@@ -234,12 +246,12 @@ Tant que Home Assistant n'a pas fini de démarrer, l'intégration calcule et aff
 
 1. Installer et configurer avec le Pilotage coupé.
 2. Observer quelques jours : Mode voulu, Raison et Écart doivent correspondre aux journées réelles (au moins une nuit et une journée).
-3. Faire établir l'origine de la liaison N-PE sur batterie, puis faire déclarer l'installation conforme par un électricien qualifié, selon les contrôles décrits en tête de ce document. Sans résultat conforme, ne pas passer à l'étape suivante.
+3. Faire déclarer l'installation conforme par un électricien qualifié, selon les contrôles décrits en tête de ce document. Sans résultat conforme, ne pas passer à l'étape suivante.
 4. Activer le Pilotage. Vérifier le premier jour rouge sur l'historique : passage en mode batterie à 6 h, réserve tenue, retour au réseau à 22 h.
 
 ## Points ouverts hors logiciel
 
-- **Liaison N-PE** : bloquante pour l'activation du Pilotage. Le 29/11/2026, PE des onduleurs raccordé, la tension N-PE sur batterie était de 0 V (le 21/11, PE non raccordé, le neutre de sortie flottait). L'origine de cette liaison est à établir, puis l'installation à faire déclarer conforme par un électricien qualifié (voir l'avertissement en tête).
+- **Liaison N-PE** : bloquante pour l'activation du Pilotage. Growatt confirme que le relais interne du SPF 6000 ES Plus la ferme sur batterie et l'ouvre en bypass, ce qui concorde avec les mesures du 29/11/2026. Reste à faire déclarer l'installation conforme par un électricien qualifié (voir l'avertissement en tête).
 - **Courant maximal du bypass** de chaque onduleur : toute la maison y passe en mode réseau.
 - **Pointe au-delà de 12 kW** possible sur batterie (induction, four et sèche-linge ensemble).
 

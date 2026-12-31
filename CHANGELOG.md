@@ -6,6 +6,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le pr
 
 ## [Non publié]
 
+## [0.1.9] - 2026-12-31
+
+### Modifié
+
+- Panneau, assistant et options : la mise en garde N-PE tient compte de la réponse de Growatt. Le relais interne du SPF 6000 ES Plus relie le neutre de sortie à la terre sur batterie, à condition que la borne PE soit raccordée à la terre de la maison. L'origine de la liaison étant établie, il reste une seule condition d'activation : l'installation déclarée conforme par un électricien qualifié.
+
 ## [0.1.8] - 2026-11-29
 
 ### Modifié

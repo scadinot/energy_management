@@ -1,6 +1,6 @@
 # Feuille de route — Energy Management
 
-Ce document recense les évolutions envisagées au-delà de la version 0.1.8 (voir le [CHANGELOG](CHANGELOG.md) pour ce qui est livré). La liste est ouverte : ce ne sont pas des promesses, mais un réservoir d'idées à prioriser selon les besoins réels.
+Ce document recense les évolutions envisagées au-delà de la version 0.1.9 (voir le [CHANGELOG](CHANGELOG.md) pour ce qui est livré). La liste est ouverte : ce ne sont pas des promesses, mais un réservoir d'idées à prioriser selon les besoins réels.
 
 ---
 
@@ -36,6 +36,9 @@ Ce document recense les évolutions envisagées au-delà de la version 0.1.8 (vo
 
 ## Points ouverts hors logiciel
 
-- **Liaison N-PE** : bloquante pour l'activation du Pilotage. Le 21/11/2026, PE des onduleurs non raccordé, le neutre de sortie flottait sur batterie. Le 29/11/2026, PE raccordé, la tension N-PE sur batterie était de 0 V : l'onduleur semble relier lui-même son neutre de sortie à la terre. Le contacteur envisagé n'est pas posé. Restent à établir l'origine de la liaison, puis à faire déclarer l'installation conforme par un électricien qualifié (voir le README).
+- **Liaison N-PE** : bloquante pour l'activation du Pilotage.
+  - **Origine établie** : Growatt confirme par écrit que le relais N-PE interne du SPF 6000 ES Plus est fermé sur batterie et ouvert en bypass, réseau présent ou non. Les mesures concordent : N-PE à 0 V sur batterie le 29/11/2026, PE raccordé ; neutre de sortie flottant le 21/11/2026, PE non raccordé.
+  - **Contacteur N-PE abandonné** : il ferait double emploi avec le relais interne.
+  - **Reste à faire** : déclarer l'installation conforme par un électricien qualifié, notamment le déclenchement des 30 mA sur batterie, la coupure réseau, les transitions et les deux onduleurs en parallèle (voir le README).
 - **Courant maximal du bypass** de chaque onduleur : toute la maison y passe en mode réseau.
 - **Pointe au-delà de 12 kW** possible sur batterie (induction, four et sèche-linge ensemble).
