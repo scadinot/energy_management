@@ -298,9 +298,9 @@ def test_traductions_coherentes():
 @pytest.mark.parametrize(
     ("fichier", "termes"),
     [
-        ("strings.json", ("N-PE", "origin", "qualified electrician", "compliant")),
-        ("translations/en.json", ("N-PE", "origin", "qualified electrician", "compliant")),
-        ("translations/fr.json", ("N-PE", "origine", "électricien qualifié", "conforme")),
+        ("strings.json", ("N-PE", "PE terminal", "qualified electrician", "compliant")),
+        ("translations/en.json", ("N-PE", "PE terminal", "qualified electrician", "compliant")),
+        ("translations/fr.json", ("N-PE", "borne PE", "électricien qualifié", "conforme")),
     ],
 )
 @pytest.mark.parametrize(

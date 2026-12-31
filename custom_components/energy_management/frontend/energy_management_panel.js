@@ -234,10 +234,11 @@ class EnergyManagementPanel extends HTMLElement {
     const on = input.checked;
     const message = on
       ? 'Activer le Pilotage ? Energy Management pourra écrire sur l\'onduleur et le faire passer sur batterie.'
-        + '\n\nATTENTION : sur batterie, l\'onduleur sépare son neutre de sortie de celui du réseau. '
-        + 'Si ce neutre n\'est pas relié à la terre, les différentiels 30 mA ne protègent pas au premier défaut.'
-        + '\n\nN\'activez que si l\'origine de la liaison N-PE sur batterie a été établie et si un électricien qualifié '
-        + 'a déclaré l\'installation conforme.'
+        + '\n\nATTENTION : sur batterie, les différentiels 30 mA ne protègent que si le neutre de sortie est relié '
+        + 'à la terre (liaison N-PE). Le Growatt SPF 6000 ES Plus fait cette liaison lui-même, à condition que '
+        + 'sa borne PE soit raccordée à la terre de la maison.'
+        + '\n\nN\'activez que si un électricien qualifié a déclaré l\'installation conforme, '
+        + 'déclenchement des 30 mA sur batterie compris.'
       : 'Couper le Pilotage ? Les réglages de l\'onduleur seront remis aux valeurs normales.';
     if (!id || !window.confirm(message)) {
       // Annulation : on restaure l'état réel de l'entité

@@ -106,12 +106,12 @@ def test_formats_et_periode_tarifaire(rendu):
     assert "Heures creuses" not in r["days"]
 
 
-def test_activation_avertit_du_neutre_separe(rendu):
+def test_activation_avertit_de_la_liaison_n_pe(rendu):
     """Activer le Pilotage rappelle le risque et le critère de conformité."""
     message = rendu["toggle"]["onRefused"]["message"]
-    assert "sépare son neutre de sortie" in message
+    assert "borne PE soit raccordée" in message
     assert "coupe le neutre" not in message
-    assert "origine de la liaison N-PE" in message
+    assert "origine de la liaison" not in message
     assert "30 mA" in message
     assert "liaison N-PE" in message
     assert "électricien qualifié" in message

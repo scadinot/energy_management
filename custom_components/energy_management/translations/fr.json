@@ -13,7 +13,7 @@
           "ev_power": "Puissance de la borne",
           "grid_presence": "Présence réseau (facultatif)"
         },
-        "description": "Choisissez les entités lues par l'extension. Sur batterie, les onduleurs séparent leur neutre de sortie de celui du réseau : laissez le Pilotage coupé tant que l'origine de la liaison N-PE sur batterie n'a pas été établie et l'installation déclarée conforme par un électricien qualifié."
+        "description": "Choisissez les entités lues par l'extension. Sur batterie, les différentiels 30 mA ne protègent que si le neutre de sortie est relié à la terre (liaison N-PE). Le Growatt SPF 6000 ES Plus fait cette liaison lui-même, à condition que sa borne PE soit raccordée à la terre de la maison : laissez le Pilotage coupé tant qu'un électricien qualifié n'a pas déclaré l'installation conforme."
       },
       "commands": {
         "title": "Commandes de l'onduleur",
@@ -58,7 +58,7 @@
     "step": {
       "init": {
         "title": "Menu de configuration",
-        "description": "Choisissez une page à modifier, puis « Valider et enregistrer ». Sur batterie, les onduleurs séparent leur neutre de sortie de celui du réseau : laissez le Pilotage coupé tant que l'origine de la liaison N-PE sur batterie n'a pas été établie et l'installation déclarée conforme par un électricien qualifié.",
+        "description": "Choisissez une page à modifier, puis « Valider et enregistrer ». Sur batterie, les différentiels 30 mA ne protègent que si le neutre de sortie est relié à la terre (liaison N-PE). Le Growatt SPF 6000 ES Plus fait cette liaison lui-même, à condition que sa borne PE soit raccordée à la terre de la maison : laissez le Pilotage coupé tant qu'un électricien qualifié n'a pas déclaré l'installation conforme.",
         "menu_options": {
           "sources": "Sources",
           "commands": "Commandes de l'onduleur",
@@ -78,7 +78,7 @@
           "ev_power": "Puissance de la borne",
           "grid_presence": "Présence réseau (facultatif)"
         },
-        "description": "Choisissez les entités lues par l'extension. Sur batterie, les onduleurs séparent leur neutre de sortie de celui du réseau : laissez le Pilotage coupé tant que l'origine de la liaison N-PE sur batterie n'a pas été établie et l'installation déclarée conforme par un électricien qualifié."
+        "description": "Choisissez les entités lues par l'extension. Sur batterie, les différentiels 30 mA ne protègent que si le neutre de sortie est relié à la terre (liaison N-PE). Le Growatt SPF 6000 ES Plus fait cette liaison lui-même, à condition que sa borne PE soit raccordée à la terre de la maison : laissez le Pilotage coupé tant qu'un électricien qualifié n'a pas déclaré l'installation conforme."
       },
       "commands": {
         "title": "Commandes de l'onduleur",
